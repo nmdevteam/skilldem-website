@@ -1,19 +1,94 @@
 import Image from 'next/image'
-import { SITE } from './site'
+import data from './data.json'
+import Icon from './icon-svg'
+import Motion from './motion'
 
-const ld = JSON.stringify({"@context": "https://schema.org", "@graph": [{"@type": "EducationalOrganization", "@id": "https://www.skilldem.com/#org", "name": "Skilldem", "alternateName": ["Skill Dem", "Skilldem Edu"], "url": "https://www.skilldem.com/", "logo": "https://www.skilldem.com/assets/icon-512.png", "slogan": "Empowering Future", "telephone": "+919544412500", "sameAs": ["https://www.instagram.com/skilldem_edu/"], "areaServed": {"@type": "Country", "name": "India"}}, {"@type": "WebSite", "url": "https://www.skilldem.com/", "name": "Skilldem", "publisher": {"@id": "https://www.skilldem.com/#org"}}, {"@type": "ItemList", "name": "Courses we guide admissions for", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MBBS"}, {"@type": "ListItem", "position": 2, "name": "BDS"}, {"@type": "ListItem", "position": 3, "name": "BSc Nursing"}, {"@type": "ListItem", "position": 4, "name": "BPT Physiotherapy"}, {"@type": "ListItem", "position": 5, "name": "BOT Occupational Therapy"}, {"@type": "ListItem", "position": 6, "name": "BSc Optometry"}, {"@type": "ListItem", "position": 7, "name": "BSc Dialysis Technology"}, {"@type": "ListItem", "position": 8, "name": "BSc Emergency Medicine"}, {"@type": "ListItem", "position": 9, "name": "Bachelor of Public Health"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Skilldem do?", "acceptedAnswer": {"@type": "Answer", "text": "Skilldem offers admission consulting for India and abroad, industry-oriented training with placements, and online study."}}, {"@type": "Question", "name": "Which healthcare courses can I get guidance for?", "acceptedAnswer": {"@type": "Answer", "text": "MBBS, BDS, BSc Nursing, BPT Physiotherapy, BOT Occupational Therapy, BSc Optometry, BSc Dialysis Technology, BSc Emergency Medicine, Bachelor of Public Health."}}, {"@type": "Question", "name": "Do you help with admissions abroad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Skilldem consults on admissions both in India and abroad."}}, {"@type": "Question", "name": "Do I need NEET for MBBS?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Admission to MBBS in India requires qualifying NEET-UG, and Indian students going abroad for MBBS generally need it too."}}, {"@type": "Question", "name": "How do I enquire?", "acceptedAnswer": {"@type": "Answer", "text": "Call or WhatsApp +91 95444 12500."}}]}]}).replaceAll('https://www.skilldem.com', SITE)
+const WA = 'https://wa.me/919544412500'
+const IG = 'https://www.instagram.com/skilldem_edu/'
+const nav = [['Home', '#top'], ['Our Platforms', '#platforms'], ['About', '#about'], ['Why Us', '#why'], ['Contact', '#contact']]
+const platforms = [
+  ['Education', 'Skilldem Edu', 'Admission guidance and healthcare education pathways in India and abroad.', 'bx-plus-medical'],
+  ['Learning', 'Skilldem Learning', 'Industry-oriented training with placement support.', 'bx-chalkboard'],
+  ['Online study', 'Skilldem Online Study', 'Online study and digital learning opportunities.', 'bx-laptop'],
+]
+const points = [['bxs-graduation', 'Expert guidance'], ['bx-buildings', 'Industry-focused training'], ['bx-globe', 'India and abroad support'], ['bxs-group', 'Student-first approach']]
+const why = [['bx-rocket', 'Career-focused learning'], ['bx-check-shield', 'Reliable guidance'], ['bx-support', 'Dedicated support'], ['bx-globe', 'Global opportunities']]
+const faq = data.ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity
+
+const Brand = () => (
+  <a className="brand" href="#top" aria-label="Skilldem home">
+    <Image src="/assets/icon-192.png" width={40} height={40} alt="" />
+    <span>SKILL<b>DEM</b><small>edu</small></span>
+  </a>
+)
+const Social = () => (<>
+  <a className="round" href={IG} aria-label="Instagram"><Icon n="bxl-instagram" /></a>
+  <a className="round" href={WA} aria-label="WhatsApp"><Icon n="bxl-whatsapp" /></a>
+</>)
+const links = nav.map(([t, h]) => <a key={t} href={h}>{t}</a>)
 
 export default function Home() {
   return (<>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-    
-<header className="w"><a className="brand" href="#top"><svg viewBox="400 400 800 800" width="34" height="34" aria-hidden="true"><path fill="#28d681" d="M635 400H932L866 598H704L638 797H797L731 995H498C430 995 390 928 406 862L538 468C555 425 592 400 635 400Z"/><path fill="currentColor" d="M868 604H1101C1170 604 1211 670 1194 736L1062 1130C1045 1174 1008 1199 964 1199H668L734 1000H895L961 802H802Z"/></svg><span>SKILL<b>DEM</b></span></a><nav><a href="#platforms">Our platforms</a><a href="#courses">Courses</a><a href="#about">About</a><a href="#faq">FAQ</a></nav><a className="btn" href="https://wa.me/919544412500">Get started</a></header>
-<main><section className="hero"><div className="w"><div><h1><span>One door.<br />One decision.<br />A whole new</span><br />FUTURE.</h1><p>The right course and the right college can take you from a student with a backpack to a professional with a purpose.</p><p>Admission consulting in India and abroad for MBBS, nursing and paramedical courses.</p><a className="btn" href="#platforms">Explore our platforms</a></div>
-<Image src="/assets/students-career-door.webp" width="840" height="786" alt="A student with a backpack walking through a door and coming out as a professional" priority sizes="(max-width:760px) 100vw, 1100px" /></div></section>
-<section className="w" id="platforms"><h2>Our platforms</h2><p>Three platforms. One vision. Your future.</p><div className="plats"><article><h3>Skilldem Edu</h3><p>Admission guidance and healthcare education pathways in India and abroad.</p><a href="https://wa.me/919544412500?text=I%20want%20to%20know%20about%20Skilldem%20Edu">Ask about Edu</a></article><article><h3>Skilldem Learning</h3><p>Industry-oriented training with placement support.</p><a href="https://wa.me/919544412500?text=I%20want%20to%20know%20about%20Skilldem%20Learning">Ask about Learning</a></article><article><h3>Skilldem Online Study</h3><p>Online study and digital learning opportunities.</p><a href="https://wa.me/919544412500?text=I%20want%20to%20know%20about%20Skilldem%20Online%20Study">Ask about Online Study</a></article></div></section>
-<section className="w" id="courses"><h2>Healthcare course admissions</h2><ul className="courses"><li><h3>MBBS</h3><p>Medical college selection, NEET and admission guidance, fee and scholarship help.</p></li><li><h3>BDS</h3><p>Dental college selection, admission help and affordable study options.</p></li><li><h3>BSc Nursing</h3><p>College, fee and application guidance.</p></li><li><h3>BPT Physiotherapy</h3><p>College, fee and application guidance.</p></li><li><h3>BOT Occupational Therapy</h3><p>College, fee and application guidance.</p></li><li><h3>BSc Optometry</h3><p>College selection based on practical training.</p></li><li><h3>BSc Dialysis Technology</h3><p>College and course selection based on clinical training.</p></li><li><h3>BSc Emergency Medicine</h3><p>College selection based on clinical exposure.</p></li><li><h3>Bachelor of Public Health</h3><p>Career counselling, university selection and application support.</p></li></ul></section>
-<section className="band" id="about"><div className="w"><h2>About Skilldem</h2><p>Skilldem is an education agency helping students find the right direction, with expert guidance, industry-oriented training and admission support for careers in India and abroad.</p><Image src="/assets/students-campus.webp" width="1212" height="264" loading="lazy" alt="Students with backpacks walking towards a college campus" sizes="(max-width:760px) 100vw, 1100px" /></div></section>
-<section className="w" id="faq"><h2>Questions students ask</h2><details><summary>What does Skilldem do?</summary><p>Skilldem offers admission consulting for India and abroad, industry-oriented training with placements, and online study.</p></details><details><summary>Which healthcare courses can I get guidance for?</summary><p>MBBS, BDS, BSc Nursing, BPT Physiotherapy, BOT Occupational Therapy, BSc Optometry, BSc Dialysis Technology, BSc Emergency Medicine, Bachelor of Public Health.</p></details><details><summary>Do you help with admissions abroad?</summary><p>Yes. Skilldem consults on admissions both in India and abroad.</p></details><details><summary>Do I need NEET for MBBS?</summary><p>Yes. Admission to MBBS in India requires qualifying NEET-UG, and Indian students going abroad for MBBS generally need it too.</p></details><details><summary>How do I enquire?</summary><p>Call or WhatsApp +91 95444 12500.</p></details></section></main>
-<footer id="contact"><div className="w"><a className="brand" href="#top"><svg viewBox="400 400 800 800" width="34" height="34" aria-hidden="true"><path fill="#28d681" d="M635 400H932L866 598H704L638 797H797L731 995H498C430 995 390 928 406 862L538 468C555 425 592 400 635 400Z"/><path fill="currentColor" d="M868 604H1101C1170 604 1211 670 1194 736L1062 1130C1045 1174 1008 1199 964 1199H668L734 1000H895L961 802H802Z"/></svg><span>SKILL<b>DEM</b></span></a><p>Empowering Future.</p><p><a href="tel:+919544412500">+91 95444 12500</a> <a href="https://wa.me/919544412500">WhatsApp</a> <a href="https://www.instagram.com/skilldem_edu/">Instagram</a></p><p>© 2026 Skilldem. All rights reserved.</p></div></footer>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data.ld) }} />
+    <Motion />
+    <header><div className="w bar">
+      <Brand />
+      <nav aria-label="Main">{links}</nav>
+      <div className="acts"><Social /><a className="btn" href={WA}>Get Started <Icon n="bx-right-arrow-alt" a="nudge" /></a></div>
+      <details className="menu"><summary aria-label="Menu"><Icon n="bx-menu" /></summary><div>{links}<a href={WA}>Get Started</a></div></details>
+    </div></header>
+    <main>
+      <section className="hero">
+        <div className="pic"><Image src="/assets/hero.webp" fill priority sizes="100vw" alt="A student with a backpack walks through a door and comes out as a working professional" /></div>
+        <svg className="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+          <path className="rib" d="M0 20C260 170 560 170 860 100S1280 20 1440 50V100C1240 60 1100 90 880 140S300 200 0 80Z" />
+          <path fill="#fff" d="M0 120C240 180 520 130 800 140S1200 170 1440 110V160H0Z" />
+        </svg>
+        <div className="w copy">
+          <p className="kick">Your future starts here</p>
+          <h1><span>One door.</span><span>One decision.</span><span>A whole new</span><span>FUTURE.</span></h1>
+          <p>The right course and the right college can take you from a student with a backpack to a professional with a purpose.</p>
+          <a className="btn" href="#platforms">Explore Our Platforms <Icon n="bx-right-arrow-alt" a="nudge" /></a>
+        </div>
+      </section>
+      <section className="w sec" id="platforms">
+        <h2 className="mid rv">Our <em>Platforms</em></h2>
+        <p className="mid rv">Three platforms. One vision. Your future.</p>
+        <div className="grid three">{platforms.map(([tag, name, text, icon]) => (
+          <article className="card rv" key={name}>
+            <small>{tag}</small><h3>{name}</h3><p>{text}</p>
+            <a href={`${WA}?text=${encodeURIComponent('I want to know about ' + name)}`}>Enquire <Icon n="bx-right-arrow-alt" /></a>
+            <Icon n={icon} a="big" />
+          </article>))}
+        </div>
+      </section>
+      <section className="tint" id="about"><div className="w sec about">
+        <Image className="rv" src="/assets/students-campus.webp" width={1212} height={264} sizes="(max-width:860px) 100vw, 480px" alt="Students walking towards a college campus" />
+        <div className="rv"><h2>About <em>Skilldem</em></h2><p>Skilldem is an education agency helping students find the right direction, with expert guidance, industry-oriented training and admission support for careers in India and abroad.</p></div>
+        <ul className="rv">{points.map(([i, t]) => <li key={t}><Icon n={i} />{t}</li>)}</ul>
+      </div></section>
+      <section className="w sec" id="courses">
+        <h2 className="mid rv">Healthcare <em>course admissions</em></h2>
+        <div className="grid three">{data.courses.map(([n, d]) => (
+          <a className="course rv" key={n} href={`${WA}?text=${encodeURIComponent('I want guidance for ' + n)}`}>
+            <h3>{n}</h3><p>{d}</p><span>Enquire <Icon n="bx-right-arrow-alt" /></span>
+          </a>))}
+        </div>
+      </section>
+      <section className="tint" id="why"><div className="w sec">
+        <h2 className="mid rv">Why choose <em>Skilldem?</em></h2>
+        <ul className="grid four">{why.map(([i, t]) => <li className="rv" key={t}><Icon n={i} a="float" />{t}</li>)}</ul>
+      </div></section>
+      <section className="w sec faq" id="faq">
+        <h2 className="mid rv">Questions <em>students ask</em></h2>
+        {faq.map((f) => <details className="rv" key={f.name}><summary>{f.name}</summary><p>{f.acceptedAnswer.text}</p></details>)}
+      </section>
+    </main>
+    <footer id="contact"><div className="w foot">
+      <div><Brand /><p>Empowering Future.</p></div>
+      <div><p>Connect with us</p><div className="acts"><Social /><a className="round" href="tel:+919544412500" aria-label="Call +91 95444 12500"><Icon n="bx-phone" /></a></div></div>
+      <nav aria-label="Footer">{links}</nav>
+    </div><p className="w">© 2026 Skilldem. All rights reserved.</p></footer>
+    <a className="fab" href={WA} aria-label="Chat on WhatsApp"><Icon n="bxl-whatsapp" a="ring" /></a>
   </>)
 }
