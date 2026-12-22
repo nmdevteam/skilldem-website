@@ -15,9 +15,9 @@ const points = [['bxs-graduation', 'Expert guidance'], ['bx-buildings', 'Industr
 const why = [['bx-rocket', 'Career-focused learning'], ['bx-check-shield', 'Reliable guidance'], ['bx-support', 'Dedicated support'], ['bx-globe', 'Global opportunities']]
 const faq = data.ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity
 
-const Brand = () => (
+const Brand = ({ tone = 'dark' }) => (
   <a className="brand" href="#top" aria-label="Skilldem home">
-    <Image src="/assets/icon-192.png" width={40} height={40} alt="" />
+    <Image src={`/assets/logo-${tone}.webp`} width={40} height={40} alt="" />
     <span>SKILL<b>DEM</b><small>edu</small></span>
   </a>
 )
@@ -85,7 +85,7 @@ export default function Home() {
       </section>
     </main>
     <footer id="contact"><div className="w foot">
-      <div><Brand /><p>Empowering Future.</p></div>
+      <div><Brand tone="light" /><p>Empowering Future.</p></div>
       <div><p>Connect with us</p><div className="acts"><Social /><a className="round" href="tel:+919544412500" aria-label="Call +91 95444 12500"><Icon n="bx-phone" /></a></div></div>
       <nav aria-label="Footer">{links}</nav>
     </div><p className="w">© 2026 Skilldem. All rights reserved.</p></footer>
