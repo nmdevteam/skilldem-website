@@ -7,9 +7,9 @@ const WA = 'https://wa.me/919544412500'
 const IG = 'https://www.instagram.com/skilldem_edu/'
 const nav = [['Home', '#top'], ['Our Platforms', '#platforms'], ['About', '#about'], ['Why Us', '#why'], ['Contact', '#contact']]
 const platforms = [
-  ['Education', 'Skilldem Edu', 'Admission guidance and education pathways.', 'bxs-graduation', ['Admission consulting', 'India and abroad', 'Application support']],
-  ['Learning', 'Skilldem Learning', 'Training shaped around what industry needs.', 'bx-chalkboard', ['Industry-oriented training', 'Practical skills', 'Placement support']],
-  ['Online study', 'Skilldem Online Study', 'Learn digitally, from wherever you are.', 'bx-laptop', ['Online study platform', 'Digital learning', 'Flexible access']],
+  ['Education', 'Skilldem Edu', 'Admission guidance and education pathways.', 'bxs-graduation', ['Admission consulting', 'India and abroad', 'Application support'], '/assets/platform-education.jpg', 'A student studying mathematics in front of a chalkboard', 'https://edu.skilldem.com/'],
+  ['Learning', 'Skilldem Learning', 'Training shaped around what industry needs.', 'bx-chalkboard', ['Industry-oriented training', 'Practical skills', 'Placement support'], '/assets/platform-learning.jpg', 'A classroom prepared for practical learning', 'https://learning.skilldem.com/'],
+  ['Online study', 'Skilldem Online Study', 'Learn digitally, from wherever you are.', 'bx-laptop', ['Online study platform', 'Digital learning', 'Flexible access'], '/assets/platform-online-study.jpg', 'A learner following an online lesson at a computer', 'https://study.skilldem.com/'],
 ]
 const points = [['bx-compass', 'Expert guidance', 'Clear advice for your goals.'], ['bx-buildings', 'Industry focus', 'Training linked to real work.'], ['bx-globe', 'India and abroad', 'Support for both routes.'], ['bxs-group', 'Students first', 'Your interests lead the advice.']]
 const why = [['bx-rocket', 'Career-focused', 'Choices made with your future job in mind.'], ['bx-check-shield', 'Reliable guidance', 'Straight answers before you decide.'], ['bx-support', 'Dedicated support', 'Help through each stage of the process.'], ['bx-globe', 'Global options', 'Look beyond borders when it suits you.']]
@@ -54,13 +54,14 @@ export default function Home() {
       </section>
       <section className="w sec" id="platforms">
         <div className="head rv"><span className="tag">Our platforms</span><h2>Three platforms. <em>One vision.</em></h2><p>Pick the path that fits where you are today.</p></div>
-        <div className="plats">{platforms.map(([tag, name, text, icon, list], i) => (
-          <article className="plat rv" key={name}>
+        <div className="plats">{platforms.map(([tag, name, text, icon, list, image, imageAlt, url], i) => (
+          <a className="plat rv" key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${name} website (opens in a new tab)`}>
+            <div className="plat-image"><Image src={image} fill sizes="(max-width: 860px) 100vw, 33vw" alt={imageAlt} /><span>{tag}</span></div>
             <div className="top"><Icon n={icon} /><b aria-hidden="true">0{i + 1}</b></div>
             <small>{tag}</small><h3>{name}</h3><p>{text}</p>
             <ul>{list.map((x) => <li key={x}><Icon n="bx-check" />{x}</li>)}</ul>
-            <a className="more" href={`${WA}?text=${encodeURIComponent('I want to know about ' + name)}`}>Enquire now <Icon n="bx-right-arrow-alt" /></a>
-          </article>))}
+            <span className="more">Open platform <Icon n="bx-right-arrow-alt" /></span>
+          </a>))}
         </div>
       </section>
       <section className="tint" id="about"><div className="w sec abt">
@@ -85,7 +86,7 @@ export default function Home() {
       <div className="w cols">
         <div><Brand tone="light" /><p>Admission consulting, industry-oriented training and online study for students in India and abroad.</p><div className="acts"><Social /><a className="round" href="tel:+919544412500" aria-label="Call us"><Icon n="bx-phone" /></a></div></div>
         <nav aria-label="Quick links"><h3>Quick links</h3>{links}<a href="#faq">FAQ</a></nav>
-        <nav aria-label="Platforms"><h3>Platforms</h3>{platforms.map(([, n]) => <a key={n} href="#platforms">{n}</a>)}</nav>
+        <nav aria-label="Platforms"><h3>Platforms</h3>{platforms.map(([, n,,,,,, url]) => <a key={n} href={url} target="_blank" rel="noopener noreferrer">{n}</a>)}</nav>
         <nav aria-label="Services"><h3>Services</h3>{['Admissions in India', 'Admissions abroad', 'Training with placements', 'Online study'].map((s) => <a key={s} href={`${WA}?text=${encodeURIComponent('I want to know about ' + s)}`}>{s}</a>)}</nav>
         <div><h3>Contact</h3><a href="tel:+919544412500"><Icon n="bx-phone" />+91 95444 12500</a><a href={WA}><Icon n="bxl-whatsapp" />WhatsApp chat</a><a href={IG}><Icon n="bxl-instagram" />@skilldem_edu</a><a href="https://www.skilldem.com"><Icon n="bx-globe" />www.skilldem.com</a></div>
       </div>
