@@ -3,8 +3,8 @@ import '@fontsource-variable/unbounded'
 import './globals.css'
 import { SITE } from './site'
 
-const title = 'Skilldem | Admission Consultancy for MBBS, Nursing & Paramedical Courses'
-const description = 'Admission guidance in India and abroad for MBBS, BDS, Nursing, BPT and paramedical courses, plus industry training with placements. Call +91 95444 12500.'
+const title = 'Skilldem | Admissions, Training & Online Study in India and Abroad'
+const description = 'Admission consulting in India and abroad, industry-oriented training with placements and online study. Call Skilldem on +91 95444 12500.'
 export const metadata = {
   metadataBase: new URL(SITE),
   title, description,
