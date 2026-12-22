@@ -1,3 +1,4 @@
-# Skilldem website
-Static site: upload the files to the root of www.skilldem.com.
-After launch: verify in Google Search Console and Bing Webmaster Tools, and submit sitemap.xml.
+# Skilldem website (Next.js)
+`npm install && npm run dev`
+
+Deploy: import this repo in Vercel; no settings needed.
