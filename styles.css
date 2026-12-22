@@ -1,0 +1,13 @@
+:root{--g:#3ddc91;--d:#0d3b2c;--i:#0f1f26;--m:#effaf5}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font:17px/1.6 Figtree,system-ui,sans-serif;color:var(--i);background:#fff}
+h1,h2,h3,.brand{font-family:Unbounded,system-ui,sans-serif;line-height:1.15}h1{font-size:clamp(1.9rem,5vw,3.6rem);font-weight:800;margin-bottom:18px}h1 span{color:#14945c}h2{font-size:1.6rem;margin-bottom:10px}h3{font-size:1.05rem}
+.w{width:min(1100px,100% - 40px);margin-inline:auto}section{scroll-margin-top:20px}section.w{padding:56px 0}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}nav{display:flex;gap:24px}a{color:inherit}nav a{text-decoration:none}a:focus-visible,summary:focus-visible{outline:3px solid #14945c;outline-offset:3px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800}.brand b{color:#1fbd74}
+.btn{display:inline-block;background:var(--g);color:var(--i);padding:10px 22px;border-radius:99px;font-weight:600;text-decoration:none}
+.hero{background:linear-gradient(168deg,#fff 58%,#b9f1d8 58.2% 70%,#fff 70.2%)}.hero .w{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:36px 0}.hero p{max-width:46ch;margin-bottom:16px}img{max-width:100%;height:auto;display:block}.hero img{mix-blend-mode:multiply}
+.plats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}article{background:var(--d);color:#fff;padding:26px;border-radius:14px;display:flex;flex-direction:column;gap:12px}article a{color:var(--g);margin-top:auto}
+.courses{list-style:none;padding:0;columns:2;column-gap:40px}.courses li{break-inside:avoid;border-top:2px solid var(--g);padding:14px 0 18px}
+.band{background:var(--m);padding:56px 0}.band p{max-width:65ch;margin-bottom:24px}.band img{width:100%;border-radius:14px}
+details{border-bottom:1px solid #cde5da;padding:14px 0}summary{cursor:pointer;font-weight:600}
+footer{background:var(--d);color:#fff;padding:36px 0}footer p{margin-top:10px}footer p a{margin-right:18px}
+@media(max-width:760px){nav{display:none}.hero .w,.plats{grid-template-columns:1fr}.courses{columns:1}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
